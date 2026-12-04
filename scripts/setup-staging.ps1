@@ -16,12 +16,16 @@ $ErrorActionPreference = 'Stop'
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $isAdmin) { throw 'Hay mo PowerShell bang Run as administrator' }
 if (-not (Test-Path $NssmPath)) { throw "Khong thay nssm.exe tai $NssmPath" }
+$jenkinsUserName = $JenkinsAccount
+if ($JenkinsAccount -match '\\') { $jenkinsUserName = ($JenkinsAccount -split '\\', 2)[1] }
+$jenkinsUser = Get-LocalUser -Name $jenkinsUserName -ErrorAction Stop
+$jenkinsSid = $jenkinsUser.SID.Value
 
 # 1) Thu muc
 foreach ($d in $Root, "$Root\releases", "$Root\logs") { New-Item -ItemType Directory -Path $d -Force | Out-Null }
 
 # 2) Tai khoan Jenkins duoc ghi (Modify) vao thu muc staging
-& icacls $Root /grant "${JenkinsAccount}:(OI)(CI)M" | Out-Null
+& icacls $Root /grant "*${jenkinsSid}:(OI)(CI)M" | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "icacls that bai - kiem tra lai ten tai khoan $JenkinsAccount" }
 
 # 3) Cai dich vu (neu chua co). Ung dung chay tu thu muc "current", chi lang nghe 127.0.0.1 (khong mo ra mang).
@@ -45,7 +49,7 @@ if (-not (Get-Service -Name $ServiceName -ErrorAction SilentlyContinue)) {
 }
 
 # 4) Cho tai khoan Jenkins quyen xem/bat/tat rieng dich vu nay (SDDL: RP=start, WP=stop, LO=hoi trang thai, RC=doc quyen...)
-$sid = (New-Object System.Security.Principal.NTAccount($JenkinsAccount)).Translate([System.Security.Principal.SecurityIdentifier]).Value
+$sid = $jenkinsSid
 $sd = ((& sc.exe sdshow $ServiceName) | Where-Object { $_ -match '\S' }) -join ''
 if ($sd -notlike "*$sid*") {
     $ace = "(A;;CCLCSWRPWPLORC;;;$sid)"

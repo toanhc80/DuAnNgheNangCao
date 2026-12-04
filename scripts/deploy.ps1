@@ -14,7 +14,14 @@ try {
     Invoke-Native { & $Py -m venv "$rel\.venv" }
     Invoke-Native { & "$rel\.venv\Scripts\python.exe" -m pip install -r "$rel\requirements.txt" }
     Push-Location $rel
-    try { Invoke-Native { & "$rel\.venv\Scripts\python.exe" init_db.py } } finally { Pop-Location }
+    $oldPythonIoEncoding = $env:PYTHONIOENCODING
+    try {
+        $env:PYTHONIOENCODING = 'ascii:backslashreplace'
+        Invoke-Native { & "$rel\.venv\Scripts\python.exe" init_db.py }
+    } finally {
+        $env:PYTHONIOENCODING = $oldPythonIoEncoding
+        Pop-Location
+    }
 
     # 2) Chuyen sang ban moi
     Stop-App
