@@ -19,7 +19,12 @@ env/
 .idea/
 .DS_Store
 Thumbs.db
+test-results/
+app-*.zip
+build-pkg/
+lint-report.txt
 
 # Internal handover & generator tools (not submitted)
 BAN_GIAO_AI.md
+BAN_GIAO_ANTIGRAVITY.md
 _cong_cu_tao_bao_cao/

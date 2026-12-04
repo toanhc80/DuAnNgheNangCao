@@ -1,0 +1,22 @@
+// Job quay ve phien ban cu. Tao mot job Pipeline thu hai, Script Path = Jenkinsfile.rollback
+// Nhap TO_BUILD = so build muon quay ve (vd 12). De trong = quay ve ban ngay truoc ban hien hanh.
+pipeline {
+    agent any
+    parameters {
+        string(name: 'TO_BUILD', defaultValue: '', description: 'So build can quay ve (de trong = ban lien truoc ban hien hanh)')
+    }
+    environment {
+        STAGING_ROOT = 'C:\\staging'
+        SERVICE_NAME = 'HangTranStaging'
+        APP_PORT     = '8501'
+    }
+    stages {
+        stage('Checkout') { steps { checkout scm } }
+        stage('Rollback') {
+            steps { powershell '& .\\scripts\\rollback.ps1 -To "$env:TO_BUILD"' }
+        }
+        stage('Smoke test') {
+            steps { powershell '& .\\scripts\\smoke.ps1' }
+        }
+    }
+}

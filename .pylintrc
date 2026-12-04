@@ -1,0 +1,5 @@
+[MASTER]
+ignore=__pycache__,tests,docs,_cong_cu_tao_bao_cao,.venv
+
+[FORMAT]
+max-line-length=120
