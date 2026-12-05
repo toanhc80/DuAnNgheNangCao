@@ -153,6 +153,7 @@ Start-Service Jenkins
 - Poll SCM có độ trễ vài phút (đổi lại không phải mở máy ra Internet).
 
 ## 13. Thử push từ máy khác (máy của Thắm)
+Ghi lại số build Jenkins tự khởi chạy và chụp màn hình làm bằng chứng Poll SCM.
 
 Mục đích: chứng minh pipeline tự chạy khi **một người ở máy khác** push code, không cần ai chạm vào máy Jenkins. Máy của Thắm **không cài Jenkins, Python hay chạy script**, chỉ cần Git.
 
