@@ -18,7 +18,7 @@ pipeline {
         STAGING_ROOT = 'C:\\staging'                      // thu muc staging (releases, current, logs)
         SERVICE_NAME = 'HangTranStaging'                  // ten Windows Service cua ung dung
         APP_PORT     = '8501'                             // cong ung dung (khac cong 8080 cua Jenkins)
-        LINT_MIN_SCORE = '8.8'                            // nguong diem pylint (0-10): diem hien tai 9.32, tru ~0.5 de khoa chuan
+        LINT_MIN_SCORE = '9.9'                            // nguong diem pylint (0-10): diem hien tai 9.32, tru ~0.5 de khoa chuan
     }
 
     stages {
