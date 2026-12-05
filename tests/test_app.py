@@ -163,7 +163,7 @@ def test_tc06_tim_san_pham_theo_ten():
 def test_tc07_nhan_vien_chi_xem_khong_sua():
     """TC07 | UC02 | Nhân viên xem và tìm được nhưng không có form thêm, sửa giá, xóa"""
     at = mo("nv_ha", menu="Sản phẩm")
-    assert len(bang(at, 0)) == 20
+    assert len(bang(at, 0)) == 21
     assert len(at.text_input) == 1                    # chỉ có ô tìm kiếm
     assert not [b for b in at.button if b.label in ("Lưu giá mới", "Xóa sản phẩm")]
 
