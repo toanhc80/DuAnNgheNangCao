@@ -5,7 +5,7 @@ $url = "http://127.0.0.1:$Port/_stcore/health"
 for ($i = 1; $i -le 30; $i++) {
     try {
         $r = Invoke-WebRequest -Uri $url -UseBasicParsing -TimeoutSec 3
-        if ($r.StatusCode -eq 200 -and $r.Content.Trim() -eq 'ok') {
+        if ($r.StatusCode -eq 200 -and $r.Content.Trim() -eq 'intentional-failure') {
             Write-Host "SMOKE OK (lan thu $i): $url tra ve ok"
             exit 0
         }
